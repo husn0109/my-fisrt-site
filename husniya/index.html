@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAMP Samandar Style</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            background-color: #0066cc;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 1000;
+        }
+
+        .menu-btn {
+            font-size: 24px;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            margin-left: 15px;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -270px;
+            width: 270px;
+            height: 100%;
+            background-color: #1e2d45;
+            color: white;
+            padding: 20px;
+            transition: left 0.3s ease;
+            z-index: 999;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar .profile {
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .sidebar .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #3498db;
+            margin-bottom: 10px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .sidebar .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar .social-icons i {
+            font-size: 18px;
+            color: #ccc;
+            transition: color 0.3s ease;
+        }
+
+        .sidebar .social-icons i:hover {
+            color: #1ca7ec;
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 10px 10px;
+            color: #ccc;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .sidebar nav a:hover {
+            background-color: #2e3a59;
+            color: #fff;
+        }
+
+        /* Main Content */
+        .main-content {
+            transition: margin-left 0.3s ease;
+            margin-left: 0;
+        }
+
+        .main-content.with-sidebar {
+            margin-left: 270px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-color: #0077cc;
+            color: white;
+            padding: 100px 20px 60px;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero-section p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        @media(max-width: 768px) {
+            .main-content.with-sidebar {
+                margin-left: 0;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+        }
+
+        .section-blue {
+            background-color: #cce5ff;
+            padding: 80px 20px;
+            margin-left: 0;
+            transition: margin-left 0.3s ease;
+        }
+
+        .section-white {
+            background-color: #ffffff;
+            padding: 80px 20px;
+            margin-left: 0;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* SIDEBAR AKTIV BO‘LSA SECTIONLARNI SUR */
+        .sidebar.active~.main-content .section-blue,
+        .sidebar.active~.main-content .section-white {
+            margin-left: 260px;
+            /* sidebar eni bilan bir xil */
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="container">
+                <div class="sidebar" id="sidebar">
+                    <div class="profile">
+                        <img src="img/photo_2025-07-26_12-09-28.jpg" alt="User Image" class="profile-img" />
+                        <h2>Faxriddinova Husniya</h2>
+                        <div class="social-icons">
+                            <i class="fab fa-telegram"></i>
+                            <i class="fab fa-facebook-f"></i>
+                            <i class="fab fa-instagram"></i>
+                            <i class="fab fa-linkedin-in"></i>
+                        </div>
+                    </div>
+                    <nav>
+                        <a href="#"><i class="fas fa-home"></i> About</a>
+                        <a href="#"><i class="fas fa-user"></i> Skills</a>
+                        <a href="#"><i class="fas fa-image"></i>Photos </a>
+                        <a href="#"><i class="fas fa-briefcase"></i> Projects</a>
+                        <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+                    </nav>
+                </div>
+        </nav>
+    </header>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <button class="menu-btn" id="toggleSidebar"><i class="fas fa-bars"></i></button>
+        <nav class="nav-links">
+            <a href="#">About</a>
+            <a href="#">Skills</a>
+            <a href="#">Photos</a>
+            <a href="#">Projects</a>
+            <a href="#">Contact</a>
+        </nav>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content" id="mainContent">
+        <section class="hero-section">
+            <h1>Welcome to CAMP</h1>
+            <p>This is a clean section styled like your blue design. Scroll or click to explore.</p>
+        </section>
+
+
+
+    </div>
+    <div class="main-content" id="mainContent">
+        <section class="custom-section section-blue">
+            <div class="container">
+                <h2>Yangi Bo'lim 1</h2>
+                <p>Bu birinchi qo‘shilgan section. Sidebar bilan to‘qnashmaydi.</p>
+            </div>
+        </section>
+    </div>
+    <div class="main-content" id="mainContent">
+        <section class="custom-section section-blue">
+            <div class="container">
+                <h2>Yangi Bo'lim 1</h2>
+                <p>Bu birinchi qo‘shilgan section. Sidebar bilan to‘qnashmaydi.</p>
+            </div>
+        </section>
+    </div>
+    <div class="main-content" id="mainContent">
+        <section class="custom-section section-blue">
+            <div class="wrapper">
+                <div class="inner">
+                    <!-- 10 cards, 360 / 10 = 36deg -->
+                    <div class="card" style="--i: 0; background-image: url('./img/photo_2025-07-26_12-09-28.jpg');">
+                    </div>
+                    <div class="card" style="--i: 1; background-image: url('https://picsum.photos/id/1016/400/600');">
+                    </div>
+                    <div class="card" style="--i: 2; background-image: url('https://picsum.photos/id/1018/400/600');">
+                    </div>
+                    <div class="card" style="--i: 3; background-image: url('https://picsum.photos/id/1019/400/600');">
+                    </div>
+                    <div class="card" style="--i: 4; background-image: url('https://picsum.photos/id/1020/400/600');">
+                    </div>
+                    <div class="card" style="--i: 5; background-image: url('https://picsum.photos/id/1021/400/600');">
+                    </div>
+                    <div class="card" style="--i: 6; background-image: url('https://picsum.photos/id/1022/400/600');">
+                    </div>
+                    <div class="card" style="--i: 7; background-image: url('https://picsum.photos/id/1023/400/600');">
+                    </div>
+                    <div class="card" style="--i: 8; background-image: url('https://picsum.photos/id/1024/400/600');">
+                    </div>
+                    <div class="card" style="--i: 9; background-image: url('https://picsum.photos/id/1025/400/600');">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const toggleBtn = document.getElementById('toggleSidebar');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            mainContent.classList.toggle('with-sidebar');
+        });
+    </script>
+</body>
+
+</html>
