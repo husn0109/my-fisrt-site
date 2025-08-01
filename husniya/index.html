@@ -4,292 +4,282 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CAMP Samandar Style</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background-color: #f2f2f2;
-        }
-
-        /* Navbar */
-        .navbar {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            height: 70px;
-            background-color: #0066cc;
-            color: white;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 20px;
-            z-index: 1000;
-        }
-
-        .menu-btn {
-            font-size: 24px;
-            background: none;
-            border: none;
-            color: white;
-            cursor: pointer;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        .nav-links a {
-            margin-left: 15px;
-            color: white;
-            text-decoration: none;
-        }
-
-        /* Sidebar */
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: -270px;
-            width: 270px;
-            height: 100%;
-            background-color: #1e2d45;
-            color: white;
-            padding: 20px;
-            transition: left 0.3s ease;
-            z-index: 999;
-        }
-
-        .sidebar.active {
-            left: 0;
-        }
-
-        .sidebar .profile {
-            text-align: center;
-            margin-top: 70px;
-        }
-
-        .sidebar .profile-img {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #3498db;
-            margin-bottom: 10px;
-        }
-
-        .sidebar h2 {
-            margin-bottom: 10px;
-            font-size: 18px;
-        }
-
-        .sidebar .social-icons {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .sidebar .social-icons i {
-            font-size: 18px;
-            color: #ccc;
-            transition: color 0.3s ease;
-        }
-
-        .sidebar .social-icons i:hover {
-            color: #1ca7ec;
-        }
-
-        .sidebar nav a {
-            display: block;
-            padding: 10px 10px;
-            color: #ccc;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background 0.3s;
-        }
-
-        .sidebar nav a:hover {
-            background-color: #2e3a59;
-            color: #fff;
-        }
-
-        /* Main Content */
-        .main-content {
-            transition: margin-left 0.3s ease;
-            margin-left: 0;
-        }
-
-        .main-content.with-sidebar {
-            margin-left: 270px;
-        }
-
-        /* Hero Section */
-        .hero-section {
-            background-color: #0077cc;
-            color: white;
-            padding: 100px 20px 60px;
-            min-height: 100vh;
-            text-align: center;
-        }
-
-        .hero-section h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
-
-        .hero-section p {
-            font-size: 18px;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        @media(max-width: 768px) {
-            .main-content.with-sidebar {
-                margin-left: 0;
-            }
-
-            .sidebar {
-                width: 100%;
-            }
-        }
-
-        .section-blue {
-            background-color: #cce5ff;
-            padding: 80px 20px;
-            margin-left: 0;
-            transition: margin-left 0.3s ease;
-        }
-
-        .section-white {
-            background-color: #ffffff;
-            padding: 80px 20px;
-            margin-left: 0;
-            transition: margin-left 0.3s ease;
-        }
-
-        /* SIDEBAR AKTIV BO‘LSA SECTIONLARNI SUR */
-        .sidebar.active~.main-content .section-blue,
-        .sidebar.active~.main-content .section-white {
-            margin-left: 260px;
-            /* sidebar eni bilan bir xil */
-        }
-    </style>
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@latest/css/boxicons.min.css">
 </head>
 
 <body>
-    <header>
-        <nav>
+    <nav>
+        <button id="toggleSidebar" class="toggle-btn">☰</button>
+        <div id="sidebar" class="sidebar">
+            <div class="profile">
+                <img src="./img/img/circle logo.jpg" alt="Profile" />
+                <h3>Husniya</h3>
+            </div>
+            <ul>
+                <li><a href="#header">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#photos">Photos</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <header>
+            <div class="logo-right">
+                <ul>
+                    <li> <a href="#about">About</a></li>
+                    <li> <a href="#">Skills</a></li>
+                    <li> <a href="#">Photos</a></li>
+                    <li> <a href="#">Project</a></li>
+                    <li> <a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </header>
+    </nav>
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content">
+        <section id="header">
+            <div class="header">
+                <div class="head">
+                    <div class="header_text">
+                        <h1>Hi👋, I am Husniya and Right now I am Web-devoloper</h1>
+                        <p>if you want to know lots of briefly information about me you may just read all massege of the
+                            below
+                            that I wrote</p>
+                        <button><a href="#about">learn more</a></button>
+                    </div>
+                    <div class="head_icon">
+                        <a href="https://t.me/saboxat_parda" target="_blank"><i class='bx bxl-telegram'></i></a>
+                        <a href="#"> <i class='bx bxl-instagram-alt'></i></a>
+                        <a href="#"> <i class='bx bxl-snapchat'></i></a>
+                        <a href="#"><i class='bx bxl-facebook-square'></i></a>
+                        <a href="#"> <i class='bx bxl-twitter'></i></a>
+                        <p>You can contact me via this sites</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="about">
             <div class="container">
-                <div class="sidebar" id="sidebar">
-                    <div class="profile">
-                        <img src="img/photo_2025-07-26_12-09-28.jpg" alt="User Image" class="profile-img" />
-                        <h2>Faxriddinova Husniya</h2>
-                        <div class="social-icons">
-                            <i class="fab fa-telegram"></i>
-                            <i class="fab fa-facebook-f"></i>
-                            <i class="fab fa-instagram"></i>
-                            <i class="fab fa-linkedin-in"></i>
+                <div class="about">
+                    <div class="haqimda">
+                        <div class="malumot">
+                            <i class='bx bxs-hand-right'></i>
+                            <p>I am a junior web-devoloper. I have been learning this point for 6 months and Now I have
+                                some
+                                knowledge about programming. I intend to be a good devoloper in the future and to teach
+                                several
+                                students or to create an amazing sites!
+                            </p>
+                        </div>
+                        <h2>Personal information</h2>
+                        <div class="about_ul">
+                            <ul>
+                                <li><strong>Birthday:</strong> <i>1 march 2009<i></li>
+                                <li><strong>Age:</strong> <i>16</i></li>
+                                <li><strong>Degree:</strong> <i>Junior devoloper</i></li>
+                            </ul>
+                            <ul>
+                                <li><strong>Region:</strong> <i>Chinoz</i></li>
+                                <li><strong>Telefon:</strong> <i>+ 99877 777 77 77</i></li>
+                                <li><strong>Email:</strong> <i>@sherzodovna_gmail.com</i></li>
+                            </ul>
                         </div>
                     </div>
-                    <nav>
-                        <a href="#"><i class="fas fa-home"></i> About</a>
-                        <a href="#"><i class="fas fa-user"></i> Skills</a>
-                        <a href="#"><i class="fas fa-image"></i>Photos </a>
-                        <a href="#"><i class="fas fa-briefcase"></i> Projects</a>
-                        <a href="#"><i class="fas fa-envelope"></i> Contact</a>
-                    </nav>
                 </div>
-        </nav>
-    </header>
-    </div>
-
-    <!-- NAVBAR -->
-    <header class="navbar">
-        <button class="menu-btn" id="toggleSidebar"><i class="fas fa-bars"></i></button>
-        <nav class="nav-links">
-            <a href="#">About</a>
-            <a href="#">Skills</a>
-            <a href="#">Photos</a>
-            <a href="#">Projects</a>
-            <a href="#">Contact</a>
-        </nav>
-
-    </header>
-
-    <!-- MAIN CONTENT -->
-    <div class="main-content" id="mainContent">
-        <section class="hero-section">
-            <h1>Welcome to CAMP</h1>
-            <p>This is a clean section styled like your blue design. Scroll or click to explore.</p>
-        </section>
-
-
-
-    </div>
-    <div class="main-content" id="mainContent">
-        <section class="custom-section section-blue">
-            <div class="container">
-                <h2>Yangi Bo'lim 1</h2>
-                <p>Bu birinchi qo‘shilgan section. Sidebar bilan to‘qnashmaydi.</p>
             </div>
         </section>
-    </div>
-    <div class="main-content" id="mainContent">
-        <section class="custom-section section-blue">
-            <div class="container">
-                <h2>Yangi Bo'lim 1</h2>
-                <p>Bu birinchi qo‘shilgan section. Sidebar bilan to‘qnashmaydi.</p>
-            </div>
-        </section>
-    </div>
-    <div class="main-content" id="mainContent">
-        <section class="custom-section section-blue">
-            <div class="wrapper">
-                <div class="inner">
-                    <!-- 10 cards, 360 / 10 = 36deg -->
-                    <div class="card" style="--i: 0; background-image: url('./img/photo_2025-07-26_12-09-28.jpg');">
+        <section id="skills">
+
+            <div class="skills">
+                <h2>My skills</h2>
+                <p>Nowadays I now this skills in progress</p>
+                <div class="row">
+                    <div class="col-2">
+                        <div class="circular-progress" data-progress="90">
+                            <span class="progress-value">90%</span>
+                        </div>
+                        <p>HTML</p>
                     </div>
-                    <div class="card" style="--i: 1; background-image: url('https://picsum.photos/id/1016/400/600');">
+                    <div class="col-1"></div>
+                    <div class="col-2">
+                        <div class="circular-progress-1" data-progress="70">
+                            <span class="progress-value">70%</span>
+                        </div>
+                        <p>CSS</p>
                     </div>
-                    <div class="card" style="--i: 2; background-image: url('https://picsum.photos/id/1018/400/600');">
+                    <div class="col-1"></div>
+                    <div class="col-2">
+                        <div class="circular-progress-2" data-progress="10">
+                            <span class="progress-value">10%</span>
+                        </div>
+                        <p>JS</p>
                     </div>
-                    <div class="card" style="--i: 3; background-image: url('https://picsum.photos/id/1019/400/600');">
-                    </div>
-                    <div class="card" style="--i: 4; background-image: url('https://picsum.photos/id/1020/400/600');">
-                    </div>
-                    <div class="card" style="--i: 5; background-image: url('https://picsum.photos/id/1021/400/600');">
-                    </div>
-                    <div class="card" style="--i: 6; background-image: url('https://picsum.photos/id/1022/400/600');">
-                    </div>
-                    <div class="card" style="--i: 7; background-image: url('https://picsum.photos/id/1023/400/600');">
-                    </div>
-                    <div class="card" style="--i: 8; background-image: url('https://picsum.photos/id/1024/400/600');">
-                    </div>
-                    <div class="card" style="--i: 9; background-image: url('https://picsum.photos/id/1025/400/600');">
+                    <div class="col-1"></div>
+                    <div class="col-2">
+                        <div class="circular-progress-3" data-progress="10">
+                            <span class="progress-value">0%</span>
+                        </div>
+                        <p>PHP</p>
                     </div>
                 </div>
             </div>
         </section>
+        <section id="photos">
+            <div class="container">
+                <div class="rasmlar">
+                    <div class="images">
+                        <h1>My photos</h1>
+                        <div class="filter-buttons">
+                            <button data-filter="all">All</button>
+                            <button data-filter="trip">Trip</button>
+                            <button data-filter="book">Book</button>
+                            <button data-filter="pet">My pet</button>
+                        </div>
+                        <div class="gallery">
+                            <div class="image-box" data-category="all book">
+                                <img src="./img/img/bok shelf.jpg" alt="Rasm 1">
+                                <div class="overlay">
+                                    <h4>My book shelf</h4>
+                                    <p>There are lots of books</p>
+                                </div>
+                            </div>
+
+                            <div class="image-box" data-category="all pet">
+                                <img src="./img/img/cat.jpg" alt="Rasm 2">
+                                <div class="overlay">
+                                    <h4>My kitten</h4>
+                                    <p>I adore kittents</p>
+                                </div>
+                            </div>
+
+                            <div class="image-box" data-category="all trip">
+                                <img src="./img/img/sayohat.jpg" alt="Rasm 3">
+                                <div class="overlay">
+                                    <h4>Tashkent. Park</h4>
+                                    <p>I am in amusiment place </p>
+                                </div>
+                            </div>
+
+                            <div class="image-box" data-category="all trip">
+                                <img src="./img/img/uy.jpg" alt="Rasm 4">
+                                <div class="overlay">
+                                    <h4>My apperence</h4>
+                                    <p>I am in my home in this picture</p>
+                                </div>
+                            </div>
+
+                            <div class="image-box" data-category="all pet">
+                                <img src="./img/img/cat-1.jpg" alt="Rasm 7">
+                                <div class="overlay">
+                                    <h4>My kitten</h4>
+                                    <p>I adore kittents</p>
+                                </div>
+                            </div>
+
+                            <div class="image-box" data-category="trip">
+                                <img src="./img/img/dala.jpg" alt="Rasm 6">
+                                <div class="overlay">
+                                    <h4>I am in the yard</h4>
+                                    <p>The climate is very good</p>
+                                </div>
+                            </div>
+
+
+                            <div class="image-box" data-category="all pet">
+                                <img src="./img/img/cat-3.jpg" alt="Rasm 7">
+                                <div class="overlay">
+                                    <h4>My kitten</h4>
+                                    <p>I adore kittents</p>
+                                </div>
+                            </div>
+
+                            <div class="image-box" data-category="all book">
+                                <img src="./img/img/book.jpg" alt="Rasm 8">
+                                <div class="overlay">
+                                    <h4>My favourite book</h4>
+                                    <p>It is very interesting</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="projects">
+            <div class="container">
+                <div class="projects-section">
+                    <h2>My Projects</h2>
+                    <div class="projects-container">
+                        <div class="project-card">
+                            <img src="./img/img/gullar.jpg" alt="Project 1">
+                            <h3>Different flowers</h3>
+                            <p>I creat this project in July 22th and it is perfect</p>
+                            <a href="#" class="btnm">View Project</a>
+                        </div>
+                        <div class="project-card">
+                            <img src="./img/img/kino.jpg" alt="Project 2">
+                            <h3>The best actor</h3>
+                            <p>I creat this project in July 22th and it is perfect</p>
+                            <a href="#" class="btnm">View Project</a>
+                        </div>
+                        <div class="project-card">
+                            <img src="./img/img/yashil gul.jpg" alt="Project 3">
+                            <h3>Green flowers</h3>
+                            <p>I creat this project in July 22th and it is perfect</p>
+                            <a href="#" class="btnm">View Project</a>
+                        </div>
+                        <div class="project-card">
+                            <img src="./img/img/modern home.jpg" alt="Project 4">
+                            <h3>Modern design home</h3>
+                            <p>I creat this project in July 22th and it is perfect.</p>
+                            <a href="#" class="btnm">View Project</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="contact">
+            <div class="container">
+                <div class="royxat">
+                    <form class="form" id="regForm">
+                        <p class="message">Sign up to my app.</p>
+                        <div class="flex">
+                            <label>
+                                <span>Name</span>
+                                <input class="input" type="text" name="ism" required>
+                            </label>
+                            <label>
+                                <span>Surname</span>
+                                <input class="input" type="text" name="familiya" required>
+                            </label>
+                        </div>
+                        <label>
+                            <span>Email</span>
+                            <input class="input" type="email" name="email" required>
+                        </label>
+                        <label>
+                            <span>Information</span>
+                            <input class="input" type="text" name="malumot" required>
+                        </label>
+                        <button class="submit" type="submit">Yuborish</button>
+                        <p class="signin">Do yo have contact</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <footer>
+            <div class="container">
+                <div class="end">
+                    <p>&copy; 2025. Faxriddinova Husniya's portfolio</p>
+                </div>
+            </div>
+        </footer>
     </div>
 
-    <!-- JAVASCRIPT -->
-    <script>
-        const toggleBtn = document.getElementById('toggleSidebar');
-        const sidebar = document.getElementById('sidebar');
-        const mainContent = document.getElementById('mainContent');
-
-        toggleBtn.addEventListener('click', () => {
-            sidebar.classList.toggle('active');
-            mainContent.classList.toggle('with-sidebar');
-        });
-    </script>
+    <script src="./js/javascript.js"></script>
 </body>
 
 </html>
